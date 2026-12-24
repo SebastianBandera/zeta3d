@@ -1,0 +1,26 @@
+# Generated distributions and local screenshots
+/Zeta-3D.html
+/Zeta-3D-nginx.zip
+/Zeta-3D.png
+/Zeta-3D-*.png
+
+# Test reports and SonarQube
+/.quality/
+/.scannerwork/
+/coverage/
+/playwright-report/
+/test-results/
+
+# Local Node.js tooling
+node_modules/
+npm-debug.log*
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0b1019">
+    <title>Zeta 3D</title>
+    <link rel="icon" href="./logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./css/styles.css">
+    <script type="importmap">
+        { "imports": { "three": "./vendor/three/three.module.min.js" } }
+    </script>
+    <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+    <svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+        <symbol id="i-help" viewBox="0 0 24 24"><path d="M9.4 9a2.65 2.65 0 1 1 4.1 2.3c-1 .6-1.5 1-1.5 2.2M12 17h.01M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></symbol>
+        <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M4 8h4V4m12 4h-4V4M8 20v-4H4m12 4v-4h4"/></symbol>
+        <symbol id="i-panel" viewBox="0 0 24 24"><path d="M4 3.5h16A1.5 1.5 0 0 1 21.5 5v14a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 19V5A1.5 1.5 0 0 1 4 3.5ZM14.5 4v16"/></symbol>
+        <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M3 6h3m4 0h11M3 12h11m4 0h3M3 18h5m4 0h9M10 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM18 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM12 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z"/></symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9.33h16m-16 5.34h16M9.33 4v16m5.34-16v16"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+        <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3l15 5-15 5"/></symbol>
+        <symbol id="i-terrain" viewBox="0 0 24 24"><path d="m2 19 7-14 4 8 3-5 6 11H2Zm4-8 3 2 2-3"/></symbol>
+        <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 21 7v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+        <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+        <symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-5-5 5 5-5 5"/></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+        <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 4h18v2l-7 8v5l-4 2v-7L3 6Z"/></symbol>
+        <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M12 5c5.52 0 10 2.7 10 6s-4.48 6-10 6S2 14.3 2 11c0-1.5.93-2.86 2.45-3.92M8 13l4 4-4 4"/></symbol>
+        <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10A8.5 8.5 0 1 1 6 18"/></symbol>
+
+        <symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></symbol>
+        <symbol id="i-pan" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18M9 6l3-3 3 3m0 12-3 3-3-3m-3-3-3-3 3-3m12 0 3 3-3 3"/></symbol>
+        <symbol id="i-wheel" viewBox="0 0 24 24"><path d="M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 6v5"/></symbol>
+        <symbol id="i-select" viewBox="0 0 24 24"><path d="M4 3l16 7-7 2.8L10 20Z"/></symbol>
+        <symbol id="i-axis" viewBox="0 0 24 24"><path d="M5 4v15h15M2 7l3-3 3 3m9 9 3 3-3 3M5 19 19 5m-5 0h5v5"/></symbol>
+        <symbol id="i-point" viewBox="0 0 24 24"><path d="M7 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Zm0 10a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0ZM20 7a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Zm0 10a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Zm-6.5-5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 1 1 3 0Z"/></symbol>
+        <symbol id="i-path" viewBox="0 0 24 24"><path d="M8 18a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm14-12a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM8 18h10a3 3 0 1 0 0-6H6a3 3 0 1 1 0-6h10"/></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+    </svg>
+    <div id="app">
+        <header>
+            <img src="./logo.svg" alt="" width="34" height="34">
+            <h1>Zeta <span>3D</span></h1>
+            <fieldset aria-label="Visualization">
+                <div class="switcher" id="mode">
+                    <button type="button" id="floorsMode" aria-pressed="true">Floors</button>
+                    <button type="button" id="seabedMode" aria-pressed="false" disabled>Seabed</button>
+                </div>
+            </fieldset>
+            <nav>
+                <button type="button" id="trace" title="Trace a number" aria-label="Trace a number"><svg class="icon" aria-hidden="true"><use href="#i-path"/></svg><span><span class="trace-prefix">Trace a </span>number</span></button>
+                <button type="button" id="traceFunction" title="Trace a function" aria-label="Trace a function" aria-controls="functionPanel" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h20M12 2v20M2 18C9 18 13 4 22 4"/></svg><span><span class="trace-prefix">Trace a </span>function</span></button>
+                <button type="button" id="help" title="Help"><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg><span>Help</span></button>
+                <button type="button" class="icon-btn" id="fullscreen" title="Full screen" aria-label="Full screen" ><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+                <button type="button" class="icon-btn" id="showPanel" title="Show controls" aria-label="Show controls" aria-controls="panel"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></button>
+            </nav>
+        </header>
+
+        <main id="viewport" aria-label="3D view">
+            <canvas id="scene" tabindex="0" aria-label="Zeta function paths in the complex plane. Pan with WASD or the arrow keys. Scroll or press Q to move backward and E to move forward. Right drag to look around."></canvas>
+            <div id="labels" aria-hidden="true"></div>
+            <div id="bedLabels" aria-hidden="true"><span id="bedRe">Re</span><span id="bedIm">Im</span><span id="bedLevel">0 m</span></div>
+            <div class="camera">
+                <label class="view glass">
+                    <svg class="icon" aria-hidden="true"><use href="#i-cube"/></svg><span id="viewLabel">Close-up</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+                    <select id="view" aria-label="Camera view">
+                        <option value="close" selected>Close-up</option>
+                        <option value="perspective">Perspective</option>
+                        <option value="top">Top</option>
+                        <option value="front">Front</option>
+                        <option value="side">Side</option>
+                    </select>
+                </label>
+                <button type="button" class="icon-btn" id="autorotate" title="Auto-rotate" aria-label="Auto-rotate" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg></button>
+                <button type="button" class="icon-btn" id="home" title="Reset camera (R)" aria-label="Reset camera (R)" ><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg></button>
+            </div>
+            <div class="legend" id="floorLegend">
+                <span>Im(z₀)</span><div class="spectrum"></div>
+                <div class="ticks"><span id="low">−20</span><span id="mid">0</span><span id="high">20</span></div>
+            </div>
+            <div class="legend" id="bedLegend">
+                <span id="bedLegendTitle">Depth (m)</span><div class="spectrum"></div>
+                <div class="ticks"><span id="bedLow">0</span><span id="bedMid">5</span><span id="bedHigh">10+</span></div>
+            </div>
+            <div class="floor glass">
+                <label for="topFloor"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Top floor <output id="floorValue" for="topFloor">19</output></label>
+                <input id="topFloor" type="range" min="0" max="19" step="1" value="19">
+            </div>
+            <output id="notice" hidden></output>
+            <progress id="loading" aria-label="Calculating paths" value="0" hidden></progress>
+            <noscript>Enable JavaScript to explore the zeta function.</noscript>
+        </main>
+
+        <footer>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-pan"/></svg> <span><span id="panHint">Pan with left drag</span><span class="key-hint">, WASD or arrows</span></span></span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg> Right drag to look around</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-wheel"/></svg> Scroll · Q back · E forward</span>
+            <span id="selectHint"><svg class="icon" aria-hidden="true"><use href="#i-select"/></svg> Click to select</span>
+            <span class="touch">Drag to rotate · Pan with two fingers · Tap to select</span>
+            <span id="total"></span>
+        </footer>
+        <button id="scrim" type="button" aria-label="Close panel"></button>
+        <aside id="panel" aria-label="Side panel">
+            <div class="panel-head">
+                <h2 id="panelTitle"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Controls</h2>
+                <button type="button" class="icon-btn" id="hidePanel" title="Hide panel" aria-label="Hide panel" aria-controls="panel"><svg class="icon" aria-hidden="true"><use href="#i-panel"/></svg></button>
+            </div>
+            <form id="seabedPanel" class="scroll" hidden aria-label="Seabed" autocomplete="off">
+                <details open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> Sampling grid <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <div class="bounds"><span>Real part</span><input type="number" id="bedReMin" aria-label="Seabed minimum real part" min="-100" max="100" step="any" required><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg><input type="number" id="bedReMax" aria-label="Seabed maximum real part" min="-100" max="100" step="any" required></div>
+                        <div class="bounds"><span>Imaginary part</span><input type="number" id="bedImMin" aria-label="Seabed minimum imaginary part" min="-100" max="100" step="any" required><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg><input type="number" id="bedImMax" aria-label="Seabed maximum imaginary part" min="-100" max="100" step="any" required></div>
+                        <label class="row">Sampling step<input type="number" id="bedStep" step="any" min="0.01" value="0.1" required></label>
+                        <p class="warning" id="bedError" role="alert" hidden></p>
+                        <progress id="bedProgress" aria-label="Seabed samples" value="0" max="1"></progress>
+                        <output id="bedCount" aria-live="off"></output>
+                    </div>
+                </details>
+                <details open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Depth <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <label class="row">Depth factor<input type="number" id="bedFactor" step="any" value="1" required></label>
+                        <label class="row">Maximum depth<input type="number" id="bedLimit" step="any" max="100000" value="10" required></label>
+                        <p class="warning" id="depthError" role="alert" hidden></p>
+                        <p class="hint">Depth = |ζ(s)| × factor. Deeper samples appear at the limit. Click the surface to see their full depth.</p>
+                    </div>
+                </details>
+                <details id="terrain" open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-terrain"/></svg> Terrain <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <label class="row">Palette<select id="bedPalette">
+                            <option value="depth">Depth</option>
+                            <option value="absolute">|Re| vs |Im|</option>
+                            <option value="signed">Re vs Im</option>
+                        </select></label>
+                        <p class="hint" id="bedPaletteHint" hidden>Orange favors the real part of ζ(s), blue the imaginary part. White marks a tie.</p>
+                        <label class="row">Contour lines<input id="bedContours" class="toggle" type="checkbox" checked></label>
+                        <label class="row">Interval (m)<input id="bedInterval" type="number" step="any" required value="0.5" aria-label="Contour interval (m)"></label>
+                        <label class="row">Surface grid<input id="bedDrape" class="toggle" type="checkbox"></label>
+                        <label class="row">Surface grid step<input id="bedDrapeStep" type="number" step="any" required value="1" disabled></label>
+                        <p class="warning" id="terrainError" role="alert" hidden>Use a positive spacing for each active guide.</p>
+                        <label class="row">Relief shading<input id="bedRelief" class="toggle" type="checkbox" checked></label>
+                        <label class="range-row" for="bedLight">Light direction<input id="bedLight" type="range" min="0" max="360" step="1" value="45"><output for="bedLight" id="bedAngle">45°</output></label>
+                    </div>
+                </details>
+                <details id="zeroMarkers" open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg> Zero markers <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <label class="row">Show zero markers<input id="bedBuoys" class="toggle" type="checkbox" checked></label>
+                        <label class="row"><span class="flag-key">Trivial zeros</span><input id="bedTrivial" class="toggle" type="checkbox" checked></label>
+                        <label class="row"><span class="flag-key coral">Non-trivial zeros</span><input id="bedNontrivial" class="toggle" type="checkbox" checked></label>
+                    </div>
+                </details>
+                <details open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Surface guides <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <div class="chips">
+                            <label class="chip"><input id="bedGrid" type="checkbox" checked><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Grid</label>
+                            <label class="chip"><input id="bedAxes" type="checkbox" checked><svg class="icon" aria-hidden="true"><use href="#i-axis"/></svg>Axes</label>
+                        </div>
+                        <label class="row"><span class="critical-key">Critical line</span><input class="toggle" type="checkbox" id="bedCritical"></label>
+                    </div>
+                </details>
+                <section id="bedReading" hidden>
+                    <div class="inspect-head"><h3>Selected sample</h3><button type="button" class="icon-btn" id="bedClear" aria-label="Clear sample (Esc)"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+                    <div id="bedZeroDetails" hidden>
+                        <div class="row"><span>Type</span><output id="bedZeroType"></output></div>
+                        <div class="row"><span>Zero number</span><output id="bedZeroNumber"></output></div>
+                    </div>
+                    <div class="row"><span>Re(s)</span><output id="bedReal"></output></div>
+                    <div class="row"><span>Im(s)</span><output id="bedImag"></output></div>
+                    <div class="row"><span>ζ(s)</span><output id="bedZeta"></output></div>
+                    <div class="row" id="bedComparison" hidden><span>Components of ζ(s)</span><output id="bedRelation"></output></div>
+                    <div class="row"><span>Magnitude</span><output id="bedMagnitude"></output></div>
+                    <div class="row"><span>Depth</span><output id="bedDepth"></output></div>
+                    <div class="row"><span>Visible depth</span><output id="bedVisible"></output></div>
+                    <p class="warning" id="bedClipped" hidden>Clipped at maximum depth.</p>
+                </section>
+            </form>
+            <form id="functionPanel" class="scroll" hidden aria-label="Trace a function" autocomplete="off">
+                <div class="run-fields">
+                    <button type="button" id="runBack">Back to controls</button>
+                    <div class="equation">
+                        <select id="dependent" aria-label="Dependent variable">
+                            <option value="y">y =</option><option value="x" selected>x =</option>
+                        </select>
+                        <input id="formula" type="text" maxlength="256" value="1/2" spellcheck="false" autocomplete="off" aria-label="Function expression">
+                    </div>
+                    <p class="hint" id="formulaHint"></p>
+                    <div class="run-bounds">
+                        <label>Start<input type="text" id="runStart" value="0" maxlength="256" spellcheck="false"></label>
+                        <label>End<input type="text" id="runEnd" value="20" maxlength="256" spellcheck="false"></label>
+                    </div>
+                    <label class="row">Mirror<input type="checkbox" id="runMirror" class="toggle" aria-describedby="mirrorHint" checked></label>
+                    <div id="mirrorHint" class="hint" hidden>
+                        <div class="row"><span id="mainRange"></span><span id="mirrorRange"></span></div>
+                        <span id="mirrorNote"></span>
+                    </div>
+                    <label class="run-adjust">Step<input type="range" id="stepSlider" min="-5" max="2" step="0.01" aria-label="Adjust step"><input type="text" id="runStep" value="0.01" maxlength="256" aria-label="Step" spellcheck="false"></label>
+                    <label class="run-adjust">Speed<input type="range" id="speedSlider" min="1" max="1000" aria-label="Adjust speed"><input type="number" id="runSpeed" value="50" min="0.01" max="1000" step="any" aria-label="Speed in points per second"></label>
+                    <p class="hint">Speed in <span id="speedUnit">points</span> per second. Press Enter or leave a field to apply changes.</p>
+                    <label class="row">Show points on<select id="runFloor"></select></label>
+                    <label class="row">Scale<select id="runScale"><option value="linear">Linear</option><option value="compressed">Compressed</option></select></label>
+                    <p id="runError" class="warning" role="alert" hidden></p>
+                    <div class="run-actions">
+                        <button type="button" id="runPlay">Play</button>
+                        <button type="button" id="runRestart" disabled>Restart</button>
+                        <button type="button" id="runClear" disabled>Clear</button>
+                    </div>
+                    <div id="runInfo" hidden>
+                        <div class="row"><strong id="runStatus"></strong><span id="runEta"></span></div>
+                        <progress id="runProgress" aria-label="Function progress"></progress>
+                        <div id="runCounts"></div>
+                        <output id="runPosition"></output>
+                        <div id="runResult"></div>
+                        <div id="mirrorInfo" hidden>
+                            <output id="mirrorPosition"></output>
+                            <div id="mirrorResult"></div>
+                        </div>
+                    </div>
+                    <p class="hint" id="runTip">Start on floor 0. Choose a single floor to isolate its results. The initial grid and radius do not limit the trace.</p>
+                </div>
+            </form>
+            <form id="settings" class="scroll">
+                <details open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg> Initial grid <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <div class="bounds"><span>Real part</span><input type="number" id="reMin" aria-label="Minimum real part" min="-100" max="100" step="any" required value="-20"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg><input type="number" id="reMax" aria-label="Maximum real part" min="-100" max="100" step="any" required value="20"></div>
+                        <div class="bounds"><span>Imaginary part</span><input type="number" id="imMin" aria-label="Minimum imaginary part" min="-100" max="100" step="any" required value="-20"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg><input type="number" id="imMax" aria-label="Maximum imaginary part" min="-100" max="100" step="any" required value="20"></div>
+                        <label class="row" for="step">Grid step
+                            <select id="step">
+                                <option value=".01">0.01</option><option value=".05">0.05</option>
+                                <option value=".1">0.1</option><option value=".25">0.25</option>
+                                <option value=".5" selected>0.5</option><option value="1">1</option>
+                                <option value="2">2</option><option value="5">5</option>
+                            </select>
+                        </label>
+                        <p id="configError" class="warning" role="alert" hidden></p>
+                    </div>
+                </details>
+                <details open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-select"/></svg> Selection <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <fieldset aria-label="Selection mode">
+                            <div class="switcher">
+                                <button type="button" id="connectorMode" aria-pressed="false">Connector</button>
+                                <button type="button" id="pointMode" aria-pressed="true">Point</button>
+                            </div>
+                        </fieldset>
+                        <label class="row" id="priorityRow" for="priorityFloor" hidden>Priority floor<input id="priorityFloor" type="number" min="0" max="19" step="1" value="0" placeholder="Nearest"></label>
+                        <p id="floorHint" class="hint" hidden></p>
+                        <button type="button" id="focusFloor" class="chip" hidden><svg class="icon" aria-hidden="true"><use href="#i-focus"/></svg><span>Focus floor</span></button>
+                    </div>
+                </details>
+                <details open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Structure <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <label class="range-row" for="levels"><span>Floors</span><input type="range" id="levels" min="2" max="20" step="1" value="20"><output for="levels" id="levelsValue">20</output></label>
+                        <label class="range-row" for="spacing"><span>Spacing</span><input type="range" id="spacing" min="0.5" max="12" step="0.5" value="5"><output for="spacing" id="spacingValue">5</output></label>
+                        <label class="range-row" for="opacity"><span>Opacity</span><input type="range" id="opacity" min="1" max="100" step="1" value="3"><output for="opacity" id="opacityValue">3%</output></label>
+                    </div>
+                </details>
+                <details open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg> Display <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <fieldset aria-label="Scale" aria-describedby="scaleHint">
+                            <div class="switcher">
+                                <button type="button" id="linear" aria-pressed="true">Linear</button>
+                                <button type="button" id="compressed" aria-pressed="false">Compressed</button>
+                            </div>
+                        </fieldset>
+                        <p id="scaleHint" class="hint" aria-live="polite"></p>
+                        <div class="chips">
+                            <label class="chip"><input id="grid" type="checkbox" checked><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg>Grid</label>
+                            <label class="chip"><input id="axes" type="checkbox" checked><svg class="icon" aria-hidden="true"><use href="#i-axis"/></svg>Axes</label>
+                            <label class="chip"><input id="points" type="checkbox" checked><svg class="icon" aria-hidden="true"><use href="#i-point"/></svg>Points</label>
+                        </div>
+                        <label class="row" id="pointFloorRow" for="pointFloor" hidden>Show points on
+                            <select id="pointFloor">
+                                <option value="" selected>All floors</option>
+                            </select>
+                        </label>
+                        <label class="row" for="dimConnectors">Dim connectors<input class="toggle" type="checkbox" id="dimConnectors"></label>
+                        <label class="row" for="critical"><span class="critical-key">Critical line · Re(s) = ½</span><input class="toggle" type="checkbox" id="critical"></label>
+                        <label class="check" id="criticalRow" hidden><input type="checkbox" id="criticalOnly">Only paths starting on the line</label>
+                        <label class="row" for="zeroLine"><span class="zero-key">Zero line · 0 + 0i</span><input class="toggle" type="checkbox" id="zeroLine"></label>
+                        <label class="row" for="oneLine"><span class="one-key">One line · 1 + 0i</span><input class="toggle" type="checkbox" id="oneLine" autocomplete="off"></label>
+                    </div>
+                </details>
+                <details open>
+                    <summary><svg class="icon" aria-hidden="true"><use href="#i-filter"/></svg> Radius filter <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></summary>
+                    <div class="section">
+                        <label class="row" for="filter">Limit paths by radius<input class="toggle" type="checkbox" id="filter" checked></label>
+                        <label class="row" for="radius">Max radius<input id="radius" type="number" min="0.01" max="10000" step="any" required value="15"></label>
+                        <label class="check"><input type="checkbox" id="partial" aria-describedby="partialHint" checked>Show partial paths</label>
+                        <p id="partialHint" class="hint">Shows the valid portion of each path before it exceeds the radius or the calculation stops.</p>
+                    </div>
+                </details>
+            </form>
+            <div class="panel-foot"><button type="button" id="reset"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg> Reset all</button></div>
+            <section id="inspector" class="scroll" hidden>
+                <div class="inspect-head"><h3 id="valueTitle">Starting value</h3><button type="button" class="icon-btn" id="deselect" title="Clear selection (Esc)" aria-label="Clear selection (Esc)" ><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+                <strong id="initial"></strong>
+                <p id="pickedFloor" hidden></p>
+                <p id="lowerInfo" class="hint" hidden></p>
+                <p id="reason" class="warning" hidden></p>
+                <table>
+                    <thead><tr><th>Floor</th><th>Complex value</th><th>Magnitude</th></tr></thead>
+                    <tbody id="readings"></tbody>
+                </table>
+                <p class="hint">Select another path to compare or press Esc to return to the controls.</p>
+                <button id="back" type="button"><svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg> Back to controls</button>
+            </section>
+        </aside>
+    </div>
+
+    <dialog id="numberDialog" aria-labelledby="numberTitle">
+        <form id="traceForm">
+            <div class="panel-head">
+                <h2 id="numberTitle"><svg class="icon" aria-hidden="true"><use href="#i-path"/></svg>Trace a number</h2>
+                <button type="button" class="icon-btn" id="closeNumber" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+            </div>
+            <div class="help-content">
+                <p>Enter a starting value for floor 0. It can be between grid points. For real numbers, leave the imaginary part at zero.</p>
+                <div class="number-fields">
+                    <label>Real part<input id="traceReal" type="number" step="any" min="-160" max="1024" required value="0.5"></label>
+                    <label>Imaginary part<input id="traceImag" type="number" step="any" min="-1024" max="1024" required value="0"></label>
+                </div>
+                <button type="submit">Trace path</button>
+            </div>
+        </form>
+    </dialog>
+    <dialog id="guide">
+        <div class="panel-head">
+            <h2><svg class="icon" aria-hidden="true"><use href="#i-help"/></svg> Explore Zeta 3D <small>v1.0.0</small></h2>
+            <button type="button" class="icon-btn" id="closeHelp" title="Close help" aria-label="Close help"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="help-content">
+            <p>Floor 0 shows the starting values. Each line connects a value to the result of applying the Riemann zeta function on the next floor. Its color represents the starting imaginary part.</p>
+            <dl>
+                <dt>Pan</dt><dd>Drag with the primary mouse button (hold Alt while tracing) or two fingers. Use WASD or the arrow keys to move the camera. Hold a key to keep moving.</dd>
+                <dt>Look</dt><dd>Drag with the secondary mouse button to turn in place.</dd>
+                <dt>Move</dt><dd>Scroll up or press E to move forward along the viewing direction. Scroll down or press Q to move backward. Hold either key to keep moving. Hold Shift to travel 10 times faster. The field of view stays fixed.</dd>
+                <dt>Orbit</dt><dd>Hold Shift and drag with the primary mouse button, drag with one finger or use Auto-rotate.</dd>
+                <dt>Inspect</dt><dd>Click or tap a point or line. Press Esc to clear the selection.</dd>
+                <dt>Reset view</dt><dd>Press R or select <svg class="icon" aria-label="Reset camera"><use href="#i-focus"/></svg>.</dd>
+            </dl>
+            <h3>Seabed</h3>
+            <p>Choose Seabed to map |ζ(s)| below a 1 × 1 grid at 0 m. Sampling starts near the origin. Seabed remembers its own grid bounds and sampling step independently of Floors. The pole at s = 1 is undefined.</p>
+            <p>Under Terrain, the Depth palette runs from green at the surface to light blue at the depth limit. Choose |Re| vs |Im| to compare the sizes of the components of ζ(s), or Re vs Im to keep their signs. Orange means the real part is larger and blue means the imaginary part is larger. The closer the two are, the whiter the surface.</p>
+            <p>Depth factor scales the relief. Maximum depth caps its visible depth. Click a sample to see both depths and ζ(s). Drag to pan and Shift + drag to orbit. R frames the seabed. Return to Floors to resume a paused trace.</p>
+            <p>Contour lines mark equal depths. Every fifth line is darker. In Top view, closer contours mean a steeper slope. Surface grid bends with the terrain. Adjust Light direction to reveal folds, or turn off Relief shading to restore the original lighting.</p>
+            <p>White rings mark zeros at 0 m. Gold flags identify negative even integers and coral flags identify known zeros on the critical line. Click a buoy to see its coordinates and number. Hiding flags leaves the peaks in place, even between samples.</p>
+            <h3>Reading the floors</h3>
+            <p>Set the real and imaginary ranges independently. Grid step controls the spacing between starting points. Grid lines mark integer coordinates, one unit apart. To see every starting point, turn on Points and turn off the radius filter.</p>
+            <p>The amber critical line marks Re(s) = ½ on each floor. Choose “Only paths starting on the line” to sample ½ + it and follow the subsequent values wherever they go.</p>
+            <p>Turn on Points and choose All floors or a single floor. Top floor limits which floors are visible. The connectors and highlighted path stay visible when you filter the points.</p>
+            <p>Dim connectors keeps the lines faint even when no path is selected. Adjust Opacity to fine-tune their brightness.</p>
+            <p>Zero line marks 0 + 0i in coral. One line marks 1 + 0i in green. Each vertical line has a marker on every visible floor. You can show either line or both.</p>
+            <p>Connector picks the nearest line. Point picks a visible dot and highlights its path. If dots overlap, the priority floor wins. Leave it blank to pick the nearest dot on any visible floor.</p>
+            <p>In Point mode, “Priority floor” sets the floor for tracing. “Show points on” controls which grid dots appear. You can display points on one floor and trace on another. Use Focus floor to bring the priority floor into view. Click between samples or drag to trace. Trail points on the starting floor and each visible floor above fade over 15 seconds. Connectors fade over 5 seconds. Release to keep the last path. Use Alt + left drag to pan.</p>
+            <p>For a custom point above floor 0, blue shows one possible path below it. Each blue value approximately maps to the next value under ζ. Several values may work. The search stops if it cannot verify a step. Clicking an existing dot shows its recorded path in yellow.</p>
+            <p>Tap Ctrl while dragging or hold it as you start. Move along Re to fix Im, or along Im to fix Re. The fixed coordinate snaps to the nearest multiple of 0.5 from where you pressed Ctrl. The other changes continuously. Tap Ctrl again to move freely, or release the mouse to finish.</p>
+            <p>Trace a number adds a temporary path from any starting value. Selected paths show all calculated steps up to the top floor, even outside the radius filter.</p>
+            <h3>Trace a function</h3>
+            <p>Choose y = f(x) or x = f(y). The real part is x and the imaginary part is y. Try y = 1/2, y = 2x or y = sin(2pi*x). For the critical line, choose x = 1/2. Floor 1 shows ζ(x + iy).</p>
+            <p>Mirror traces the same function twice. Both start at Start. Gold goes to End and blue goes to −End. Step applies to gold and the blue step scales to finish at the same time. Try Start 0 and End 20 to see both directions. Switch Mirror on or off at any time.</p>
+            <p>Use +, −, *, /, ^, parentheses, sin, cos, tan, exp, ln, log10, sqrt, abs, floor and ceil. Angles are in radians. Use pi (π), tau (τ), e, phi (φ) or gamma in the expression, start, end or step.</p>
+            <p>End, Step and Speed can change during playback. A positive step works in either direction. Moving End behind the current position stops the run. Extend End and press Resume to continue. Invalid samples are skipped. Clear removes the trace. Restart begins again.</p>
+            <p>Choose one floor to hide the background points and connectors. All floors restores the context. Drag to pan during playback. Shift + drag orbits the view. Free dragging and function traces can go beyond the initial grid within the numerical range (real −160 to 1024, imaginary −1024 to 1024).</p>
+            <p>Re and Im are the real and imaginary parts. The compressed scale spreads out values near the center and brings distant values closer using a logarithmic scale. The table always shows the original coordinates.</p>
+            <p>“Show partial paths” is on by default. Turn it off to see only complete paths that stay within the chosen radius. Hiding floors only changes the view.</p>
+            <p>A path stops at the pole at 1 or when the calculation reaches a numerical limit. Turn off the filter to see all available values. An isolated point means only one value is available.</p>
+        </div>
+    </dialog>
+    <script>
+        if (location.protocol === 'file:') {
+            const notice = document.getElementById('notice');
+            notice.textContent = 'Serve this site over HTTP with a static server such as Nginx. See the README for details.';
+            notice.hidden = false;
+        }
+    </script>
+</body>
+</html>
