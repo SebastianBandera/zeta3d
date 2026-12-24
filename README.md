@@ -4,6 +4,8 @@ Explore successive applications of the Riemann zeta function in **Floors** or ma
 
 ## Open the app
 
+[Launch Zeta 3D in your browser](https://zeta3d.pages.dev/)
+
 The repository contains a ready-to-serve static site. Serve `index.html` over HTTP or HTTPS so the browser can load the JavaScript modules and Web Worker. No build step is required.
 
 **Local preview** — Start Docker, then run the command for your shell from the project root. Open [localhost](http://127.0.0.1:8080/) in your browser. Press Ctrl+C to stop the server.
