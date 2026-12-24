@@ -83,6 +83,9 @@ h1 { font-size: 21px; letter-spacing: -0.9px; font-weight: 680; white-space: now
 h1 span { color: var(--mint); }
 nav { margin-left: auto; gap: 8px; }
 #help { padding: 9px 11px; border-radius: 8px; }
+nav a.icon-btn { display: grid; place-items: center; }
+nav a svg { opacity: .55; transition: opacity 120ms; }
+nav a:is(:hover, :focus-visible) svg { opacity: .85; }
 #trace, #traceFunction {
     border: 1px solid #2d625c;
     border-radius: 8px;
@@ -354,6 +357,9 @@ dialog::backdrop, #scrim { background: #030611aa; }
 .help-content dl { display: grid; grid-template-columns: auto 1fr; gap: 9px 22px; }
 .help-content dt { color: var(--mint); }
 .help-content dd { margin: 0; }
+.credits { border-top: 1px solid var(--edge); padding-top: 14px; color: var(--subtle); }
+.credits a { display: inline-block; margin-top: 6px; color: var(--secondary); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.credits a:hover { color: var(--text); }
 #numberDialog { width: min(410px, 92vw); }
 .number-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 6px 0; }
 .number-fields input { margin-top: 6px; height: 38px; }
@@ -424,7 +430,7 @@ dialog::backdrop, #scrim { background: #030611aa; }
     #mode button { padding-inline: 6px; font-size: 11px; }
     #trace, #traceFunction { font-size: 11px; padding: 8px 5px; }
 }
-@media (max-width: 410px) {
+@media (max-width: 445px) {
     header h1 { display: none; }
     header img { display: block; }
     #mode { margin-left: 0; }
@@ -487,10 +493,12 @@ dialog::backdrop, #scrim { background: #030611aa; }
     #labels .level { gap: 4px; }
     #labels .level::after { width: 6px; }
 }
-@media (max-width: 380px) {
+@media (max-width: 410px) {
     header { padding-inline: 7px; }
     header img { width: 24px; margin-right: 5px; }
     nav .icon-btn, #help { width: 30px; padding: 0; }
+}
+@media (max-width: 380px) {
     .camera { gap: 4px; right: 8px; }
     .view { padding-inline: 6px; }
 }
