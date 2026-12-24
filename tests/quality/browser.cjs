@@ -94,7 +94,12 @@ exports.exercise = async function exercise(root, output) {
         await page.keyboard.press('Escape');
         assert.equal(await page.textContent('#runStatus'), 'Paused');
         await click('runRestart');
+        await page.fill('#topFloor', '1');
+        assert.equal(await page.textContent('#floorValue'), '1');
         await click('runClear');
+        assert.equal(await page.inputValue('#topFloor'), '1');
+        assert.equal(await page.textContent('#floorValue'), '1');
+        assert.ok(await page.isHidden('#runInfo'));
         await change('formula', '(');
         await click('runPlay');
         assert.ok(await page.isVisible('#runError'));

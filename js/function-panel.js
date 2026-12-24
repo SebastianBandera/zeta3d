@@ -202,18 +202,18 @@ export function functionPanel({ render, frame, trail, showPanel, mobile, updateS
 
     function clear() {
         cancelAnimationFrame(animation);
-        if (run) {
-            $('topFloor').value = originalTop;
-            updateSliders();
-        }
         run = null;
         error();
         status();
         ranges();
     }
 
-    // Leave function mode and restore the floor range from before the trace.
+    // Restore the previous floor range only when leaving an active trace.
     function close() {
+        if (run) {
+            $('topFloor').value = originalTop;
+            updateSliders();
+        }
         clear();
         panel.hidden = true;
         $('traceFunction').setAttribute('aria-pressed', 'false');
